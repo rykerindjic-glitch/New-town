@@ -23,7 +23,7 @@ window.addEventListener("load", function(){ setTimeout(function(){
   }
 }, 5000); });
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}html{-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}body{margin:0;line-height:inherit}h1,h2,h3,h4,p{margin:0}button,input,select,textarea{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,[type=button],[type=submit]{-webkit-appearance:button;background-color:transparent;background-image:none;cursor:pointer}input::placeholder{color:#9ca3af}ul,ol{margin:0;padding:0;list-style:none}:focus{outline:none}
 .absolute{position:absolute}
 .bg-amber-400{background-color:#fbbf24}
@@ -278,7 +278,6 @@ window.addEventListener("load", function(){ setTimeout(function(){
   --sk-sheen:rgba(255,255,255,.42);   /* gleam sweep — slightly softer on dark */
   --sk-tint:14%;                       /* how much status color washes the card (dark) */
   --font-ui:"Sora",ui-sans-serif,system-ui,sans-serif;
-  --font-display:"Syne",var(--font-ui);
   --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --radius-card:16px;
   --glow:rgba(255,122,61,.22);
@@ -493,28 +492,7 @@ body{
 
 
 /* ===== Tab screens — History / Log / Planning / Wells ===== */
-.screen-root[data-screen="History"] .bg-slate-900 .font-bold.tracking-tight,
-.screen-root[data-screen="Log"] .bg-slate-900 .font-bold.tracking-tight,
-.screen-root[data-screen="Map"] .bg-slate-900 .font-bold.tracking-tight,
-.screen-root[data-screen="Wells"] .bg-slate-900 .font-bold.tracking-tight{
-  font-family:var(--font-display)!important;
-  font-size:1.18rem!important;
-  letter-spacing:-.04em!important;
-  background:linear-gradient(100deg,#fff 18%,#ffc9a8 55%,#7fd4c8 120%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.screen-root[data-screen="History"] .bg-slate-900.sticky,
-.screen-root[data-screen="Log"] .bg-slate-900.sticky,
-.screen-root[data-screen="Map"] .bg-slate-900.sticky,
-.screen-root[data-screen="Wells"] .bg-slate-900.sticky{
-  border-bottom-color:color-mix(in srgb, var(--accent) 42%, var(--border))!important;
-  box-shadow:
-    0 14px 44px rgba(0,0,0,.32),
-    inset 0 -1px 0 rgba(255,122,61,.16),
-    0 0 40px color-mix(in srgb, var(--accent) 10%, transparent)!important;
-}
+
 
 /* shared content entrance */
 .pl-hist, .pl-log-panel, .pl-plan, .pl-wells{
@@ -569,9 +547,9 @@ body{
   border:1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
 }
 .pl-hist-day-label{
-  font-family:var(--font-display)!important;
+  font-family:var(--font-ui)!important;
   letter-spacing:.14em!important;
-  color:color-mix(in srgb, var(--text) 88%, #ffc9a8)!important;
+  color:color-mix(in srgb, var(--text) 88%, var(--accent))!important;
 }
 .pl-hist-day .h-px,
 .pl-hist-day .flex-1.h-px{
@@ -681,9 +659,9 @@ body{
   border-radius:1rem!important;
   padding-top:.85rem!important;
   padding-bottom:.85rem!important;
-  font-family:var(--font-display)!important;
-  letter-spacing:.04em;
-  text-transform:uppercase;
+  font-family:var(--font-ui)!important;
+  font-weight:800!important;
+  letter-spacing:.03em;
   position:relative;
   overflow:hidden;
 }
@@ -832,6 +810,66 @@ body{
   .pl-log-panel .w-full.bg-cyan-500::after{
     animation:none!important;
   }
+}
+
+
+/* Light theme parity for cooler tab chrome */
+[data-theme="light"] .pl-hist-toggle,
+[data-theme="light"] .pl-plan-pills{
+  background:linear-gradient(180deg, #fff, color-mix(in srgb, var(--surface) 92%, #fff))!important;
+  border-color:color-mix(in srgb, var(--accent) 28%, var(--border))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 8px 20px var(--sk-shadow)!important;
+}
+[data-theme="light"] .pl-hist-seg{ color:var(--text-3)!important; }
+[data-theme="light"] .pl-hist-day{
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%),
+    #fff!important;
+  border-color:color-mix(in srgb, var(--accent) 22%, var(--border))!important;
+}
+[data-theme="light"] .pl-hist-day-label{ color:var(--text)!important; }
+[data-theme="light"] .pl-hist-day .text-cyan-700,
+[data-theme="light"] .screen-root[data-screen="History"] .text-cyan-600{
+  color:color-mix(in srgb, var(--accent) 70%, #0f766e)!important;
+  text-shadow:none!important;
+}
+[data-theme="light"] .pl-hist-row,
+[data-theme="light"] .pl-well-row,
+[data-theme="light"] .pl-log-panel,
+[data-theme="light"] .screen-root[data-screen="Map"] .bg-white.rounded-lg.shadow-sm,
+[data-theme="light"] .screen-root[data-screen="Map"] .bg-white.rounded-xl.shadow-sm{
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 6%, #fff), #fff 42%)!important;
+  border-color:color-mix(in srgb, var(--accent) 18%, var(--border))!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 8px 18px var(--sk-shadow)!important;
+}
+[data-theme="light"] .pl-log-panel{
+  background:
+    linear-gradient(165deg, #fff, color-mix(in srgb, var(--surface) 70%, #fff)) padding-box,
+    linear-gradient(135deg, rgba(192,75,75,.55), rgba(255,255,255,.2) 40%, rgba(46,160,150,.35) 75%, rgba(192,75,75,.4)) border-box!important;
+}
+[data-theme="light"] .pl-log-panel .flex.items-center.border.rounded-lg,
+[data-theme="light"] .pl-log-panel input,
+[data-theme="light"] .pl-log-panel button.w-full.bg-slate-50,
+[data-theme="light"] .pl-log-panel .bg-slate-50{
+  background:#fff!important;
+  border-color:color-mix(in srgb, var(--accent) 16%, var(--border))!important;
+  color:var(--text)!important;
+}
+[data-theme="light"] .pl-wells-bar{
+  background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(232,227,220,.88))!important;
+  border-bottom-color:color-mix(in srgb, var(--accent) 20%, var(--border))!important;
+  box-shadow:0 8px 18px var(--sk-shadow)!important;
+}
+[data-theme="light"] .screen-root[data-screen="History"] input[type="date"]{
+  background:#fff!important;
+  color:var(--text)!important;
+  border-color:color-mix(in srgb, var(--accent) 18%, var(--border))!important;
+}
+[data-theme="light"] .screen-root[data-screen="Log"] .absolute.z-10.left-0.right-0.bg-white{
+  background:#fff!important;
+  border-color:color-mix(in srgb, var(--accent) 20%, var(--border))!important;
+  box-shadow:0 14px 28px var(--sk-shadow)!important;
 }
 
 /* ===== LOGIN — cinematic ===== */
